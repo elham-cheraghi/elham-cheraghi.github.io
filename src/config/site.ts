@@ -74,7 +74,7 @@ export const site: SiteConfig = {
     { label: 'CV', href: '/cv/' },
     { label: 'Contact', href: '/contact/' },
   ],
-  photo: null,
+  photo: '/profile.webp',
   cv: { available: true, path: '/cv.pdf' },
   education: [
     {
