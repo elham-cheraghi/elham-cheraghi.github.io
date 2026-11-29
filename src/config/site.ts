@@ -64,7 +64,7 @@ export const site: SiteConfig = {
   ],
   socials: [
     { label: 'GitHub', href: 'https://github.com/elham-cheraghi' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/elham-cheraghi-908589389' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zahra-elham-cheraghi-908589389/' },
   ],
   navigation: [
     { label: 'Home', href: '/' },
