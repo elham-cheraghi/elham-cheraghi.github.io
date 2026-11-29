@@ -12,9 +12,21 @@ Nobody tells you how to prepare for the trip to the TOEFL.
 
 I took my test in Armenia, and looking back, the exam was the most relaxing part of the whole journey.
 
+## Twelve hours later
+
+The trip started with a twelve-hour flight delay. Twelve hours. That is enough time to take the TOEFL three times, with breaks.
+
+But fine. I waited. And finally, *finally*, everything was done: passport control, luggage, all of it. I was ready to go.
+
+Then the pilot made an announcement. We could not land in Armenia. They would not let us.
+
+I don't have a polite word for how I felt in that moment. I had waited twelve hours to be told that the country I was flying to did not want my plane. Everything that could go wrong was going wrong, and I hadn't even left yet.
+
+Spoiler: I did get to Armenia eventually. And that was when the real adventure began.
+
 ## Plan? What plan?
 
-My first mistake was simple: I didn't book a hotel before leaving home. I thought, *how hard can it be?* I would arrive, look around, and find something nice and affordable.
+Once I finally arrived, I discovered my own mistake: I hadn't booked a hotel before leaving home. I thought, *how hard can it be?* I would arrive, look around, and find something nice and affordable.
 
 It turned out I had arrived in the middle of peak season. Nice places were full. Affordable places were also full. Nice *and* affordable places, as far as I could tell, had never existed.
 
