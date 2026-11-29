@@ -70,6 +70,10 @@ On the way back, our bus broke down. In the middle of the night. On a rough road
 
 I remember standing there, freezing, thinking that if the TOEFL had a section on survival skills, I was finally ready for it.
 
+![My dad and me smiling in front of a lit-up fountain at night, with an illuminated building and a crowd behind us.](/images/toefl-armenia-dad.webp)
+
+*My dad and me in Armenia. Proof that, between the flights, hostels, lost phones, and cold medicine, we did manage to smile at least once.*
+
 ## So, was it worth it?
 
 When I tell this story now, I laugh. At the time, I did not.
