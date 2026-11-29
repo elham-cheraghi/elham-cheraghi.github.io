@@ -54,6 +54,14 @@ He answered. Yes, the phone was there. But he was out of town and would be back 
 
 That was the longest hour of my exam preparation. And honestly, it taught me more about patience than any practice test.
 
+## Achoo
+
+At this point, my body decided it also wanted to be part of the story. I caught a cold.
+
+So now the plan was: get over a cold, recover from a lost phone, survive the zero-star hostel, and somehow be ready to speak clear, confident English into a microphone for the speaking section.
+
+My dad, who had just got his phone back, went straight to looking for a pharmacy to find some pills for me. Somewhere in a city he didn't know, he was searching the shelves for cold medicine for his daughter. I think that deserves its own score: 30 out of 30 for being a dad.
+
 ## The way home
 
 You might think the story ends there. It does not.
@@ -72,5 +80,6 @@ But I learned a few things I can actually recommend:
 2. **Keep your ride details.** Booking the taxi through an app meant I could reach the driver. That one detail saved my dad's phone.
 3. **Expect something to go wrong, and leave room for it.** Arriving a couple of days early meant all of this chaos happened before test day, not on it.
 4. **Pack for the cold, even if you don't think you'll be outside at midnight.** You will be outside at midnight.
+5. **Bring basic medicine from home.** Looking for cold pills in a foreign pharmacy is not how you want to spend the days before your test. Just ask my dad.
 
 Oh, and somewhere in between all of this, I took the TOEFL.
