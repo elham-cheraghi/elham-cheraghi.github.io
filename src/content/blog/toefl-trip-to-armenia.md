@@ -1,0 +1,64 @@
+---
+title: 'The TOEFL Trip: Five Stars, Zero Stars, and One Lost Phone'
+description: I went to Armenia to take the TOEFL. The test turned out to be the easy part.
+pubDate: 2026-11-29
+tags: [Life, TOEFL, Travel]
+draft: false
+---
+
+Everyone tells you how to prepare for the TOEFL. Practice the speaking section. Learn to take notes. Sleep well the night before.
+
+Nobody tells you how to prepare for the trip to the TOEFL.
+
+I took my test in Armenia, and looking back, the exam was the most relaxing part of the whole journey.
+
+## Plan? What plan?
+
+My first mistake was simple: I didn't book a hotel before leaving home. I thought, *how hard can it be?* I would arrive, look around, and find something nice and affordable.
+
+It turned out I had arrived in the middle of peak season. Nice places were full. Affordable places were also full. Nice *and* affordable places, as far as I could tell, had never existed.
+
+## From five stars to zero
+
+On the first night, the only hotel with a free room was a five-star hotel. So for one evening I lived like a celebrity.
+
+The next morning, the celebrity life ended. The hotel had no vacancy for the second night, so I had to move.
+
+The only place we could find was, officially, a hostel. In reality, I am not sure what to call it. If the first hotel had five stars, this one owed the universe a few. It was so stuffy I could barely breathe.
+
+In two days, I had experienced the full range of human accommodation, from the top of the scale to somewhere below the bottom.
+
+## The phone
+
+But the hostel was not even the main event of that day.
+
+On the way there, my dad lost his phone.
+
+Picture the situation: my TOEFL is two days away, I am supposed to be calm and focused, and instead I am standing in a foreign city trying to work out where a phone disappeared to. My stress level, which was already high, left the chart.
+
+Then, suddenly, I realized: *the taxi.* We had booked it through Yandex, so I could contact the driver who had just dropped us off at the zero-star palace.
+
+He answered. Yes, the phone was there. But he was out of town and would be back in about an hour.
+
+That was the longest hour of my exam preparation. And honestly, it taught me more about patience than any practice test.
+
+## The way home
+
+You might think the story ends there. It does not.
+
+On the way back, our bus broke down. In the middle of the night. On a rough road. In the cold.
+
+I remember standing there, freezing, thinking that if the TOEFL had a section on survival skills, I was finally ready for it.
+
+## So, was it worth it?
+
+When I tell this story now, I laugh. At the time, I did not.
+
+But I learned a few things I can actually recommend:
+
+1. **Book your accommodation before you travel.** Especially near the test date, and especially in peak season. I learned this the five-star way, and then the zero-star way.
+2. **Keep your ride details.** Booking the taxi through an app meant I could reach the driver. That one detail saved my dad's phone.
+3. **Expect something to go wrong, and leave room for it.** Arriving a couple of days early meant all of this chaos happened before test day, not on it.
+4. **Pack for the cold, even if you don't think you'll be outside at midnight.** You will be outside at midnight.
+
+Oh, and somewhere in between all of this, I took the TOEFL.
