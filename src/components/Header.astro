@@ -10,13 +10,41 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     <nav class="desktop-nav" aria-label="Main navigation">
       {site.navigation.map(({label, href}) => <a href={withBase(href)} aria-current={current === withBase(href).replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="header-contact" href={withBase('/contact/')}>Let’s talk <Icon name="diagonal" size={15}/></a>
-    <details class="mobile-menu">
-      <summary aria-label="Toggle navigation menu"><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></summary>
-      <nav aria-label="Mobile navigation">{site.navigation.map(({label, href}) => <a href={withBase(href)} aria-current={current === withBase(href).replace(/\/$/, '') ? 'page' : undefined}>{label}<Icon name="diagonal" size={16}/></a>)}<a href={withBase('/contact/')}>Let’s talk <Icon name="diagonal" size={16}/></a></nav>
-    </details>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><Icon name="sun" size={18} class="icon-sun"/><Icon name="moon" size={18} class="icon-moon"/></button>
+      <a class="header-contact" href={withBase('/contact/')}>Let’s talk <Icon name="diagonal" size={15}/></a>
+      <details class="mobile-menu">
+        <summary aria-label="Toggle navigation menu"><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></summary>
+        <nav aria-label="Mobile navigation">{site.navigation.map(({label, href}) => <a href={withBase(href)} aria-current={current === withBase(href).replace(/\/$/, '') ? 'page' : undefined}>{label}<Icon name="diagonal" size={16}/></a>)}<a href={withBase('/contact/')}>Let’s talk <Icon name="diagonal" size={16}/></a></nav>
+      </details>
+    </div>
   </div>
 </header>
+<script>
+  // Light/dark switch. The starting theme is set in Layout.astro before the page paints.
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const themeColors = { dark: '#0f0f1a', light: '#f8f7fc' };
+  function applyTheme(theme: 'light' | 'dark') {
+    root.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme]);
+    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    toggle?.setAttribute('aria-label', label);
+    toggle?.setAttribute('title', label);
+  }
+  applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+  toggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+  // Follow the system setting until the visitor picks a theme themselves.
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch {}
+    if (!saved) applyTheme(event.matches ? 'light' : 'dark');
+  });
+</script>
 <script>
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
   if (menu) {

@@ -15,6 +15,15 @@ const socialImage = Astro.site ? new URL(withBase('/social-card.png'), Astro.sit
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="theme-color" content="#0f0f1a"/>
+    <script is:inline>
+      // Pick the theme before the page paints: the visitor's saved choice, otherwise their system setting.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>{title} | {site.name}</title>
     <meta name="description" content={description}/>
     {noindex && <meta name="robots" content="noindex, nofollow"/>}

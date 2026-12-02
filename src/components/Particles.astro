@@ -14,6 +14,10 @@ const lines = points.flatMap((p,i) => points.slice(i+1).filter(q => Math.hypot(p
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let width = 0, height = 0, frame = 0, visible = false, last = 0;
     let points: {x:number;y:number;vx:number;vy:number}[] = [];
+    // Dot colour comes from the theme (--particle), and is re-read when the theme changes.
+    const readColor = () => getComputedStyle(container).getPropertyValue('--particle').trim() || '187,178,225';
+    let rgb = readColor();
+    new MutationObserver(() => { rgb = readColor(); draw(false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     function size() {
       width = container!.clientWidth; height = container!.clientHeight;
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -26,10 +30,10 @@ const lines = points.flatMap((p,i) => points.slice(i+1).filter(q => Math.hypot(p
       ctx!.clearRect(0,0,width,height);
       points.forEach((p,i)=>{
         if(move){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;}
-        ctx!.fillStyle='rgba(187,178,225,.48)';ctx!.beginPath();ctx!.arc(p.x,p.y,1.5,0,Math.PI*2);ctx!.fill();
+        ctx!.fillStyle=`rgba(${rgb},.48)`;ctx!.beginPath();ctx!.arc(p.x,p.y,1.5,0,Math.PI*2);ctx!.fill();
         for(let j=i+1;j<points.length;j++){
           const q=points[j], distance=Math.hypot(p.x-q.x,p.y-q.y);
-          if(distance<145){ctx!.strokeStyle=`rgba(170,155,214,${(1-distance/145)*.17})`;ctx!.lineWidth=.7;ctx!.beginPath();ctx!.moveTo(p.x,p.y);ctx!.lineTo(q.x,q.y);ctx!.stroke();}
+          if(distance<145){ctx!.strokeStyle=`rgba(${rgb},${(1-distance/145)*.17})`;ctx!.lineWidth=.7;ctx!.beginPath();ctx!.moveTo(p.x,p.y);ctx!.lineTo(q.x,q.y);ctx!.stroke();}
         }
       });
     }
