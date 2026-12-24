@@ -1,6 +1,6 @@
 ---
 import Particles from './Particles.astro';
-interface Props { eyebrow: string; title: string; description: string; form?: 'helix' | 'network' | 'attractor'; }
-const {eyebrow,title,description,form='attractor'}=Astro.props;
+interface Props { title: string; description: string; form?: 'helix' | 'network' | 'attractor'; }
+const {title,description,form='attractor'}=Astro.props;
 ---
-<div class="page-heading"><Particles form={form}/><div class="eyebrow"><span class="tiny-star" aria-hidden="true">✧</span> {eyebrow}</div><h1>{title}<span class="accent">.</span></h1><p>{description}</p></div>
+<div class="page-heading"><Particles form={form}/><h1>{title}</h1><p>{description}</p></div>

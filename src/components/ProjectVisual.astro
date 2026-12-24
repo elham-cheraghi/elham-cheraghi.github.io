@@ -4,7 +4,6 @@ const {visual='pathways',large=false}=Astro.props;
 const nodes = [[45,103],[92,55],[105,145],[157,90],[203,43],[212,154],[260,105],[307,58],[322,147],[365,93]];
 ---
 <div class:list={['project-visual',`visual-${visual}`,{large}]} aria-hidden="true">
-  <span class="visual-corner">{visual==='pathways'?'01 / NEURAL SYSTEMS':visual==='search'?'02 / SEARCH SPACE':visual==='sensors'?'03 / OPTIMIZATION':'04 / LOGIC & INFERENCE'}</span>
   <svg viewBox="0 0 410 200" fill="none">
     {visual==='pathways' ? <>
       <g stroke="currentColor" stroke-width="1" opacity=".35">{nodes.flatMap((p,i)=>nodes.slice(i+1).filter(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<112).map(q=><line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]}/>))}</g>
@@ -24,5 +23,4 @@ const nodes = [[45,103],[92,55],[105,145],[157,90],[203,43],[212,154],[260,105],
       {[[85,129],[182,61],[256,157],[328,128],[202,149],[268,55]].map(p=><circle cx={p[0]} cy={p[1]} r="2" fill="currentColor" opacity=".5"/>)}
     </>}
   </svg>
-  <span class="visual-cross">+</span>
 </div>

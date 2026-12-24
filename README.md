@@ -43,7 +43,7 @@ Computer science · machine learning · search and optimization
 
 This is the source of my personal website: a quiet place to collect the research I have done, the projects I have built, and the things I am still curious about.
 
-The design keeps out of the way. It uses a deep ink background, a single lavender accent, and two typefaces: Space Grotesk for headings and Inter for reading. Each project has its own small illustration drawn in SVG, and a slow field of connected points moves behind the home page. Pages are static HTML with almost no JavaScript, so they load quickly and read well on any screen.
+The design keeps out of the way. It uses a deep ink background, a single lavender accent, and two typefaces: Newsreader for headings and Inter for reading. Each project has its own small illustration drawn in SVG, and a slow field of connected points moves behind the home page. Pages are static HTML with almost no JavaScript, so they load quickly and read well on any screen.
 
 <br>
 
@@ -92,7 +92,7 @@ Every page is designed for narrow screens as well as wide ones. On phones, the n
 | **Framework** | [Astro](https://astro.build), with static output and content collections |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com) v4 and a small hand-written stylesheet |
 | **Language** | TypeScript |
-| **Type** | Space Grotesk and Inter, self-hosted as WOFF2 |
+| **Type** | Newsreader and Inter, self-hosted as WOFF2 |
 | **Hosting** | GitHub Pages, deployed by GitHub Actions |
 
 There are only two small scripts: one for the mobile menu, and one for the particle field on the home page. The particle field is a canvas that pauses when it scrolls out of view and stays still when reduced motion is preferred.
@@ -189,5 +189,5 @@ For local builds, the same values can go in a `.env` file. See `.env.example`.
 <div align="center">
 <sub>Designed and built by <a href="https://github.com/elham-cheraghi">Elham Cheraghi</a> &nbsp;·&nbsp; Isfahan, Iran</sub>
 <br>
-<sub>Inter and Space Grotesk are used under the SIL Open Font License.</sub>
+<sub>Inter and Newsreader are used under the SIL Open Font License.</sub>
 </div>
