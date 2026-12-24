@@ -1,17 +1,73 @@
 ---
-// One cloud of points, three shapes: a DNA double helix, a neural network and the Lorenz attractor.
-// Without `form` it cycles through all three (home page); with `form` it stays on one (page headings).
-interface Props { form?: 'helix' | 'network' | 'attractor'; }
+// One cloud of points, four shapes: a code editor, a DNA double helix, a neural network and the Lorenz attractor.
+// Without `form` it cycles through all four (home page); with `form` it stays on one (page headings).
+interface Props { form?: 'code' | 'helix' | 'network' | 'attractor'; }
 const { form } = Astro.props;
 ---
 <div class:list={['particles', { 'particles-heading': form }]} data-form={form} aria-hidden="true"><canvas></canvas></div>
 <script>
   type Point = [x: number, y: number, z: number, tone: number];
-  const forms = ['helix', 'network', 'attractor'];
+  const forms = ['code', 'helix', 'network', 'attractor'];
   const HOLD = 9, MORPH = 3.6; // seconds
 
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
   // `tone` runs 0–1 across the three theme colours; adding 1 marks a point as bright.
+
+  // The program in the editor. Each token is [text, tone]: keywords 0, plain code .5, names being defined or called .98.
+  const program: [string, number][][] = [
+    [['def ', 0], ['learn', .98], ['(data):', .5]],
+    [['  model = ', .5], ['Network', .98], ['()', .5]],
+    [['  while ', 0], ['curious', .5], [':', .5]],
+    [['    model.', .5], ['fit', .98], ['(data)', .5]],
+    [['  return ', 0], ['model', .5]],
+  ];
+
+  function code(count: number): Point[] {
+    // Draw the text once on a hidden canvas, then place points on the letters.
+    const em = 60, line = em * 1.62, canvas = document.createElement('canvas');
+    canvas.width = em * 12; canvas.height = line * program.length;
+    const pen = canvas.getContext('2d', { willReadFrequently: true })!;
+    pen.font = `400 ${em}px ui-monospace, Menlo, Consolas, monospace`; pen.textBaseline = 'middle';
+    const advance = pen.measureText('m').width;
+    const ink: [number, number, number][] = [];
+    program.forEach((tokens, row) => {
+      let column = 0;
+      for (const [text, tone] of tokens) {
+        pen.clearRect(0, 0, canvas.width, canvas.height);
+        pen.fillText(text, column * advance, (row + .5) * line);
+        const { data, width, height } = pen.getImageData(0, 0, canvas.width, canvas.height);
+        for (let i = 3; i < data.length; i += 4) if (data[i] > 128) { const n = (i - 3) / 4; ink.push([n % width, Math.floor(n / width) % height, tone]); }
+        column += text.length;
+      }
+    });
+    const W = 1.36, H = 1.1, bar = .26, corner = .1, scale = (W * 2 - .34) / (19 * advance);
+    const edge = (): [number, number] => { // a point on the rounded window outline
+      let v = Math.random() * (W + H) * 4;
+      let x: number, y: number;
+      if (v < W * 2) { x = v - W; y = H; } else if ((v -= W * 2) < W * 2) { x = v - W; y = -H; }
+      else if ((v -= W * 2) < H * 2) { x = -W; y = v - H; } else { x = W; y = v - H * 3; }
+      const cx = Math.max(0, Math.abs(x) - W + corner), cy = Math.max(0, Math.abs(y) - H + corner), d = Math.hypot(cx, cy);
+      return d > corner ? [Math.sign(x) * (W - corner + cx / d * corner), Math.sign(y) * (H - corner + cy / d * corner)] : [x, y];
+    };
+    const letters = Math.floor(count * .64);
+    return Array.from({ length: count }, (_, i) => {
+      if (i < letters && ink.length) {
+        const [x, y, tone] = ink[Math.floor((i + Math.random()) / letters * ink.length)];
+        return [-W + .19 + (x + Math.random()) * scale, H - bar - .1 - (y + Math.random()) * scale, .12, tone + (i % 6 ? 0 : 1)];
+      }
+      const kind = Math.random();
+      if (kind < .1) { // the three window buttons
+        const k = Math.floor(Math.random() * 3), a = Math.random() * Math.PI * 2, d = .036 * Math.sqrt(Math.random());
+        return [-W + .17 + k * .14 + d * Math.cos(a), H - bar / 2 + d * Math.sin(a), .06, k * .49 + 1];
+      }
+      if (kind < .16) return [-W + .19 + (14.6 + Math.random() * .8) * advance * scale, H - bar - .1 - (4.12 + Math.random() * .76) * line * scale, .12, 1]; // cursor
+      if (kind < .3) return [(Math.random() * 2 - 1) * W, H - bar + gauss() * .004, 0, .25];
+      const [x, y] = edge();
+      const depth = kind < .72 ? 0 : kind < .88 ? 1 : 2; // two fainter windows behind, never crossing the text
+      if (!depth || (x + depth * .12 < W && y + depth * .12 < H)) return [x + gauss() * .005, y + gauss() * .005, 0, (x / W + 1) * .49];
+      return [x + depth * .12, y + depth * .12, -depth * .42, (x / W + 1) * .49];
+    });
+  }
 
   function helix(count: number): Point[] {
     // B-DNA proportions: pitch 1.7 × diameter, 10.5 base pairs per turn, offset strands (major and minor groove).
@@ -68,8 +124,8 @@ const { form } = Astro.props;
   }
 
   const vertex = `
-    attribute vec4 a, b, c; attribute float r;
-    uniform float time, progress, aspect, dpr, unit; uniform vec3 from, to; uniform vec2 centre, pointer; uniform vec3 tones[3];
+    attribute vec4 a, b, c, d; attribute float r;
+    uniform float time, progress, aspect, dpr, unit, shift; uniform vec4 from, to; uniform vec2 centre, pointer; uniform vec3 tones[3];
     varying vec3 tint; varying float alpha, soft;
     vec3 rx(vec3 p, float t) { float s = sin(t), k = cos(t); return vec3(p.x, k*p.y - s*p.z, s*p.y + k*p.z); }
     vec3 ry(vec3 p, float t) { float s = sin(t), k = cos(t); return vec3(k*p.x + s*p.z, p.y, k*p.z - s*p.x); }
@@ -78,18 +134,19 @@ const { form } = Astro.props;
       vec3 A = rz(ry(rx(a.xyz, time*.32), .35), 1.17);
       vec3 B = rz(ry(rx(b.xyz, time*.1), .62), -.14);
       vec3 C = ry(c.xyz, .35 + sin(time*.13)*.75);
-      float m = smoothstep(r*.45, r*.45 + .55, progress), swirl = sin(m*3.14159);
-      vec3 p = mix(A*from.x + B*from.y + C*from.z, A*to.x + B*to.y + C*to.z, m);
+      vec3 D = ry(rx(d.xyz*.93, .03 + sin(time*.23)*.05), -.26 + sin(time*.17)*.13) + vec3(shift, 0., 0.);
+      float m = smoothstep(r*.45, r*.45 + .55, progress), swirl = sin(m*3.14159), text = mix(from.x, to.x, m);
+      vec3 p = mix(D*from.x + A*from.y + B*from.z + C*from.w, D*to.x + A*to.y + B*to.z + C*to.w, m);
       p += swirl*.42*vec3(sin(p.y*2.3 + time + r*4.), cos(p.x*2.1 - time*.8 + r*5.), sin(p.x*1.7 + r*6.28));
-      p += .012*vec3(sin(time*.9 + r*40.), cos(time*.8 + r*57.), 0.);
+      p += .012*(1. - .8*text)*vec3(sin(time*.9 + r*40.), cos(time*.8 + r*57.), 0.);
       p = rx(ry(p, pointer.x*.16), pointer.y*.1);
-      vec3 raw = vec3(a.w, b.w, c.w), bright = floor(raw), tone = raw - bright;
+      vec4 raw = vec4(d.w, a.w, b.w, c.w), bright = floor(raw), tone = raw - bright;
       float t = mix(dot(tone, from), dot(tone, to), m)*2., glow = mix(dot(bright, from), dot(bright, to), m);
       tint = t < 1. ? mix(tones[0], tones[1], t) : mix(tones[1], tones[2], t - 1.);
-      float q = 5.5/(5.5 - p.z), blur = abs(p.z - .35);
+      float q = 5.5/(5.5 - p.z), blur = abs(p.z - .35)*(1. - .7*text); // the code stays in focus
       // A slow signal travels through every shape.
-      float pulse = pow(.5 + .5*sin(p.x*1.6 + p.y*1.1 - time*.9), 6.);
-      float sharp = (1.25 + r*.7 + glow*.75)*q, size = sharp + blur*blur*3.2*step(.72, r) + blur*.5;
+      float pulse = pow(.5 + .5*sin(p.x*1.6 + p.y*1.1 - time*.9), 6.)*(1. - .5*text);
+      float sharp = (1.25 + r*.7 + glow*.75)*q*(1. - .22*text), size = sharp + blur*blur*3.2*step(.72, r) + blur*.5;
       alpha = clamp((.34 + glow*.3 + pulse*.4)*(.35 + .65*smoothstep(-1.7, 1., p.z))*pow(sharp/size, 1.45), 0., 1.);
       soft = clamp(blur*.9, .35, 1.);
       gl_PointSize = size*dpr*1.45;
@@ -106,36 +163,37 @@ const { form } = Astro.props;
     const canvas = container.querySelector('canvas')!;
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false });
     if (!gl) return;
-    const program = gl.createProgram()!;
+    const shaders = gl.createProgram()!;
     for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
       const shader = gl.createShader(type)!;
-      gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+      gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(shaders, shader);
     }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
+    gl.linkProgram(shaders);
+    if (!gl.getProgramParameter(shaders, gl.LINK_STATUS)) return;
+    gl.useProgram(shaders);
 
     const fixed = container.dataset.form, count = innerWidth < 768 ? 7000 : fixed ? 9000 : 15000;
     // Sorting every shape left to right gives each point a short, graceful path between them.
-    const shapes = [helix(count), network(count), attractor(count)].map((shape) => shape.sort((p, q) => p[0] - q[0]));
-    const data = new Float32Array(count * 13);
-    for (let i = 0; i < count; i++) { shapes.forEach((shape, k) => data.set(shape[i], i * 13 + k * 4)); data[i * 13 + 12] = Math.random(); }
+    const shapes = [code(count), helix(count), network(count), attractor(count)].map((shape) => shape.sort((p, q) => p[0] - q[0]));
+    const data = new Float32Array(count * 17);
+    for (let i = 0; i < count; i++) { shapes.forEach((shape, k) => data.set(shape[i], i * 17 + k * 4)); data[i * 17 + 16] = Math.random(); }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    [['a', 4, 0], ['b', 4, 4], ['c', 4, 8], ['r', 1, 12]].forEach(([name, size, offset]) => {
-      const location = gl.getAttribLocation(program, name as string);
+    [['d', 4, 0], ['a', 4, 4], ['b', 4, 8], ['c', 4, 12], ['r', 1, 16]].forEach(([name, size, offset]) => {
+      const location = gl.getAttribLocation(shaders, name as string);
       gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location, size as number, gl.FLOAT, false, 52, (offset as number) * 4);
+      gl.vertexAttribPointer(location, size as number, gl.FLOAT, false, 68, (offset as number) * 4);
     });
-    const uniform = (name: string) => gl.getUniformLocation(program, name);
-    const u = Object.fromEntries(['time', 'progress', 'aspect', 'dpr', 'unit', 'from', 'to', 'centre', 'pointer', 'additive', 'tones'].map((name) => [name, uniform(name)]));
+    const uniform = (name: string) => gl.getUniformLocation(shaders, name);
+    const u = Object.fromEntries(['time', 'progress', 'aspect', 'dpr', 'unit', 'shift', 'from', 'to', 'centre', 'pointer', 'additive', 'tones'].map((name) => [name, uniform(name)]));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const buttons = [...(container.parentElement?.querySelectorAll<HTMLButtonElement>('[data-shape]') ?? [])];
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const basis = (i: number) => [0, 1, 2].map((k) => (k === i ? 1 : 0));
+    const basis = (i: number) => [0, 1, 2, 3].map((k) => (k === i ? 1 : 0));
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let from = Math.max(0, forms.indexOf(fixed ?? 'helix')), to = from, since = 0, cycling = !fixed;
+    // The home page opens with the points gathering into the code.
+    let to = Math.max(0, forms.indexOf(fixed ?? 'code')), from = fixed ? to : forms.length - 1, since = fixed ? 0 : 1.1, cycling = !fixed;
     let time = 0, last = 0, frame = 0, visible = false, detail = 2, slow = 0;
 
     function mark() { buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === to))); }
@@ -156,12 +214,13 @@ const { form } = Astro.props;
       const wide = !fixed && w >= 1000;
       gl!.uniform2f(u.centre, wide ? .5 : fixed ? 0 : .05, fixed ? 0 : wide ? .02 : .06);
       gl!.uniform1f(u.unit, fixed ? .52 : Math.min(.45, w / h * (wide ? .25 : .52)));
+      gl!.uniform1f(u.shift, wide ? .4 : 0);
       draw();
     }
     function draw() {
       const progress = from === to ? 1 : still.matches ? 1 : Math.min(1, since / MORPH);
       gl!.uniform1f(u.time, time); gl!.uniform1f(u.progress, progress * progress * (3 - 2 * progress));
-      gl!.uniform3fv(u.from, basis(from)); gl!.uniform3fv(u.to, basis(to));
+      gl!.uniform4fv(u.from, basis(from)); gl!.uniform4fv(u.to, basis(to));
       gl!.uniform2f(u.pointer, pointer.x, pointer.y);
       gl!.clearColor(0, 0, 0, 0); gl!.clear(gl!.COLOR_BUFFER_BIT); gl!.drawArrays(gl!.POINTS, 0, count);
     }
@@ -172,7 +231,7 @@ const { form } = Astro.props;
       if (slow > 45 && detail > 1) { detail = 1; size(); }
       time += dt; since += dt;
       pointer.x += (pointer.tx - pointer.x) * .04; pointer.y += (pointer.ty - pointer.y) * .04;
-      if (cycling && since > HOLD + MORPH) show((to + 1) % 3);
+      if (cycling && since > HOLD + MORPH) show((to + 1) % forms.length);
       draw(); frame = requestAnimationFrame(tick);
     }
     function update() { cancelAnimationFrame(frame); if (visible && !document.hidden && !still.matches) { last = performance.now(); frame = requestAnimationFrame(tick); } else draw(); }

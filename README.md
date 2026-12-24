@@ -43,7 +43,7 @@ Computer science · machine learning · search and optimization
 
 This is the source of my personal website: a quiet place to collect the research I have done, the projects I have built, and the things I am still curious about.
 
-The design keeps out of the way. It uses a deep ink background, a single lavender accent, and two typefaces: Newsreader for headings and Inter for reading. Each project has its own small illustration drawn in SVG, and a slow field of connected points moves behind the home page. Pages are static HTML with almost no JavaScript, so they load quickly and read well on any screen.
+The design keeps out of the way. It uses a deep ink background, a single lavender accent, and two typefaces: Newsreader for headings and Inter for reading. Each project has its own small illustration drawn in SVG, and one cloud of points on the home page drifts between a code editor, a DNA helix, a neural network and the Lorenz attractor. Pages are static HTML with almost no JavaScript, so they load quickly and read well on any screen.
 
 <br>
 
