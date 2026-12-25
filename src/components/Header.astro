@@ -1,5 +1,6 @@
 ---
 import { site } from '../config/site';
+import { colors } from '../config/colors';
 import { withBase } from '../lib/paths';
 import Icon from './Icon.astro';
 const current = Astro.url.pathname.replace(/\/$/, '');
@@ -11,6 +12,10 @@ const current = Astro.url.pathname.replace(/\/$/, '');
       {site.navigation.map(({label, href}) => <a href={withBase(href)} aria-current={current === withBase(href).replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
     </nav>
     <div class="header-actions">
+      <details class="color-menu">
+        <summary aria-label="Choose a color" title="Choose a color"><span class="color-dot" aria-hidden="true"></span></summary>
+        <div role="group" aria-label="Website color">{colors.map(({id, name, swatch}, i) => <button type="button" data-set-color={id} aria-pressed={i === 0 ? 'true' : 'false'}><span class="color-dot" aria-hidden="true" style={`--a:${swatch[0]};--b:${swatch[1]};--c:${swatch[2]}`}></span>{name}</button>)}</div>
+      </details>
       <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><Icon name="sun" size={18} class="icon-sun"/><Icon name="moon" size={18} class="icon-moon"/></button>
       <a class="header-contact" href={withBase('/contact/')}>Let’s talk <Icon name="diagonal" size={15}/></a>
       <details class="mobile-menu">
@@ -24,10 +29,11 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   // Light/dark switch. The starting theme is set in Layout.astro before the page paints.
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
-  const themeColors = { dark: '#0f0f1a', light: '#f8f7fc' };
+  // The browser's own bar follows the page background.
+  const paintBar = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
   function applyTheme(theme: 'light' | 'dark') {
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme]);
+    paintBar();
     const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
     toggle?.setAttribute('aria-label', label);
     toggle?.setAttribute('title', label);
@@ -38,6 +44,19 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     applyTheme(next);
     try { localStorage.setItem('theme', next); } catch {}
   });
+  // Colour menu. It stays open after a choice, so visitors can try several.
+  const swatches = document.querySelectorAll<HTMLButtonElement>('[data-set-color]');
+  function applyColor(color: string) {
+    root.dataset.color = color;
+    paintBar();
+    swatches.forEach((swatch) => swatch.setAttribute('aria-pressed', String(swatch.dataset.setColor === color)));
+  }
+  applyColor([...swatches].find((swatch) => swatch.dataset.setColor === root.dataset.color)?.dataset.setColor ?? 'lavender');
+  swatches.forEach((swatch) => swatch.addEventListener('click', () => {
+    const color = swatch.dataset.setColor!;
+    applyColor(color);
+    try { localStorage.setItem('color', color); } catch {}
+  }));
   // Follow the system setting until the visitor picks a theme themselves.
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
     let saved = null;
@@ -46,8 +65,8 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   });
 </script>
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
-  if (menu) {
+  // Both header menus close with Escape or a click outside.
+  document.querySelectorAll<HTMLDetailsElement>('.mobile-menu, .color-menu').forEach((menu) => {
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
     });
@@ -55,5 +74,5 @@ const current = Astro.url.pathname.replace(/\/$/, '');
       if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
     });
     menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
-  }
+  });
 </script>

@@ -198,10 +198,12 @@ const { form } = Astro.props;
 
     function mark() { buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === to))); }
     function show(next: number) { if (next === to) return; from = to; to = next; since = 0; mark(); if (still.matches) draw(); }
+    let tones: number[] = [], goal: number[] = [];
     function theme() {
       // Colours come from the theme, so the light and dark modes each get their own.
       const css = getComputedStyle(container), light = document.documentElement.dataset.theme === 'light';
-      const tones = ['--tone-1', '--tone-2', '--tone-3'].flatMap((name) => { const n = parseInt(css.getPropertyValue(name).trim().slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => v / 255); });
+      goal = ['--tone-1', '--tone-2', '--tone-3'].flatMap((name) => { const n = parseInt(css.getPropertyValue(name).trim().slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => v / 255); });
+      if (!tones.length || !visible || still.matches) tones = goal; // otherwise tick() fades to the new colours
       gl!.uniform3fv(u.tones, tones); gl!.uniform1f(u.additive, light ? 0 : .6);
       draw();
     }
@@ -230,6 +232,11 @@ const { form } = Astro.props;
       slow = dt > .028 ? slow + 1 : Math.max(0, slow - 1);
       if (slow > 45 && detail > 1) { detail = 1; size(); }
       time += dt; since += dt;
+      if (tones !== goal) {
+        tones = tones.map((v, i) => v + (goal[i] - v) * Math.min(1, dt * 4));
+        if (tones.every((v, i) => Math.abs(goal[i] - v) < .004)) tones = goal;
+        gl!.uniform3fv(u.tones, tones);
+      }
       pointer.x += (pointer.tx - pointer.x) * .04; pointer.y += (pointer.ty - pointer.y) * .04;
       if (cycling && since > HOLD + MORPH) show((to + 1) % forms.length);
       draw(); frame = requestAnimationFrame(tick);
@@ -241,7 +248,7 @@ const { form } = Astro.props;
     if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (event) => { pointer.tx = event.clientX / innerWidth * 2 - 1; pointer.ty = event.clientY / innerHeight * 2 - 1; }, { passive: true });
     new ResizeObserver(size).observe(container);
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(container);
-    new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-color'] });
     document.addEventListener('visibilitychange', update);
     still.addEventListener('change', update);
     mark(); size(); theme();
