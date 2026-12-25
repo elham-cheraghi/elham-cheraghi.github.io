@@ -4,7 +4,6 @@ description: Learning to rank perturbed biological pathways from gene-expression
 technologies: [PyTorch, R, limma, Contrastive learning]
 category: Research
 featured: true
-repository: https://github.com/elham-cheraghi/Perturbed-Pathways
 visual: pathways
 order: 1
 ---
@@ -32,25 +31,8 @@ I worked with 42 public disease datasets from GEO and 320 KEGG pathways. An R an
 
 The training is contrastive. A small part of a study should rank pathways like its own full study, and unlike the other studies.
 
-## The shortcut
+## Why it is tricky
 
-An early version looked excellent, with a recall of 0.83. Then I compared the lists and saw why. The model was giving almost the same answer to everyone: unrelated studies shared 62% of their top 20 pathways.
+A high score is not enough. A model can look very consistent simply by giving every study the same answer. So the two questions have to be measured together, and the model has to be tested on studies it has never seen.
 
-So I changed the design. The final model uses one small network for all genes and has no setting for any single gene or pathway, so it cannot learn a favourite list.
-
-## Results
-
-These are the results on 18 datasets the model never saw in training, using only six samples at a time. "Before" is simple averaging, which is already a strong method. Recall is the share of the top 20 pathways that matches the full study. Discrimination is how often a small sample matches its own study better than every other study.
-
-| | Before | After training |
-| --- | --- | --- |
-| Recall, more active pathways | 0.52 | **0.57** |
-| Recall, less active pathways | 0.46 | **0.50** |
-| Discrimination, more active pathways | 0.73 | **0.82** |
-| Discrimination, less active pathways | 0.75 | **0.78** |
-
-The improvement is modest, but both measures went up together at every sample size I tested.
-
-## What is still open
-
-More consistent does not always mean more correct. When I checked whether each disease's own pathway appeared in its top 20, the model did well for brain diseases such as Alzheimer's and Parkinson's. For the other diseases, mostly cancers, it did no better than chance. So the rankings are now more reproducible, and making them more correct is the next problem.
+The code and detailed results are not public yet.

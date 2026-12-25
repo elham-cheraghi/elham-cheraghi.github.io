@@ -226,6 +226,7 @@ img{display:block;max-width:100%}
 .project-visual.large svg{max-height:320px;height:28vw;margin-top:0;padding:35px;min-height:190px}
 .article-layout{display:grid;grid-template-columns:1fr 3fr;gap:70px;padding-top:55px}
 .article-layout aside{padding-top:8px}
+.article-layout>.prose:only-child{grid-column:1/-1}
 .article-links{display:flex;flex-direction:column;gap:18px;margin-top:22px}
 .article-links .text-link{gap:9px}
 .prose{max-width:70ch;font-size:var(--fs-base);line-height:1.8;color:var(--muted)}
