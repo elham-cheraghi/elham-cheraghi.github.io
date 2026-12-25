@@ -8,7 +8,7 @@ visual: pathways
 order: 1
 ---
 
-This was my bachelor project at the University of Isfahan, supervised by Dr. Fatemeh Mansoori. It asks a simple question: when a study has only a few samples, can we trust the biology it seems to show?
+This was my bachelor project at the University of Isfahan, done together with Hosna Soltanolkottabi and supervised by Dr. Fatemeh Mansoori. It asks a simple question: when a study has only a few samples, can we trust the biology it seems to show?
 
 ## The problem
 
@@ -23,11 +23,11 @@ Many public studies have only a handful of samples. With so little data, the lis
 - **Recall:** does a small part of a study find the same top pathways as the full study?
 - **Discrimination:** do different studies get different top pathways?
 
-I used these two questions to train a model, not only to test it.
+We used these two questions to train a model, not only to test it.
 
 ## How it works
 
-I worked with 42 public disease datasets from GEO and 320 KEGG pathways. An R and `limma` pipeline measures how much each gene changes, in the full studies and in small random parts of them. A small PyTorch network then reads these gene statistics, and every pathway gets a score.
+We worked with 42 public disease datasets from GEO and 320 KEGG pathways. An R and `limma` pipeline measures how much each gene changes, in the full studies and in small random parts of them. A small PyTorch network then reads these gene statistics, and every pathway gets a score.
 
 The training is contrastive. A small part of a study should rank pathways like its own full study, and unlike the other studies.
 
