@@ -6,7 +6,7 @@ category: Artificial Intelligence
 featured: true
 repository: https://github.com/elham-cheraghi/AI-Projects/tree/main/AI26-PRJ1
 visual: search
-order: 2
+order: 3
 ---
 
 Finding a path becomes more demanding when the world changes over time and the route must visit several targets. This project models that richer search problem rather than a single start-to-goal maze.

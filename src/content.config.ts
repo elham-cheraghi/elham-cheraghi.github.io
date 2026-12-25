@@ -13,7 +13,7 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     repository: z.url().optional(),
     demo: z.url().optional(),
-    visual: z.enum(['pathways', 'search', 'sensors', 'logic']).default('search'),
+    visual: z.enum(['pathways', 'search', 'sensors', 'logic', 'cards']).default('search'),
     order: z.number().default(0),
   }),
 });

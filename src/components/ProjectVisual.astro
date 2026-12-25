@@ -16,6 +16,17 @@ const nodes = [[45,103],[92,55],[105,145],[157,90],[203,43],[212,154],[260,105],
       <path d="M71 155H105V121H139V87H139V53H241V87H275V121H343" stroke="currentColor" stroke-width="2" stroke-dasharray={visual==='logic'?'4 4':undefined} opacity=".8"/>
       <circle cx="71" cy="155" r="5" fill="var(--visual-bg)" stroke="currentColor"/><circle cx="343" cy="121" r="5" fill="currentColor"/>
       <circle cx="343" cy="121" r="12" stroke="currentColor" opacity=".25"/>
+    </> : visual==='cards' ? <>
+      <g stroke="currentColor" fill="var(--visual-bg)">
+        <rect x="118" y="42" width="174" height="116" rx="10" transform="rotate(-11 205 100)" opacity=".35"/>
+        <rect x="118" y="42" width="174" height="116" rx="10" transform="rotate(-4 205 100)" opacity=".6"/>
+        <rect x="118" y="42" width="174" height="116" rx="10" transform="rotate(3 205 100)"/>
+      </g>
+      <g transform="rotate(3 205 100)">
+        <text x="205" y="88" text-anchor="middle" fill="currentColor" font-size="27" style="font-family:var(--font-heading)">das Haus</text>
+        <path d="M138 106H272" stroke="currentColor" opacity=".3"/>
+        <path d="M138 124H214M138 140H248" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+      </g>
     </> : <>
       <g stroke="currentColor" opacity=".18">{[[130,88],[228,112],[302,75]].map(p=><><circle cx={p[0]} cy={p[1]} r="28"/><circle cx={p[0]} cy={p[1]} r="52"/><circle cx={p[0]} cy={p[1]} r="75" stroke-dasharray="2 4"/></>)}</g>
       <path d="m130 88 98 24 74-37" stroke="currentColor" opacity=".6"/>

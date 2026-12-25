@@ -6,7 +6,7 @@ category: Artificial Intelligence
 featured: false
 repository: https://github.com/elham-cheraghi/AI-Projects/tree/main/AI26-PRJ5
 visual: logic
-order: 4
+order: 5
 ---
 
 Minesweeper is a compact setting for exploring what an agent can infer from partial information. This project combines explicit logical rules with a fallback for positions where the clues do not determine a safe move.

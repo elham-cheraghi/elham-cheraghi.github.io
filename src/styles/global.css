@@ -154,7 +154,7 @@ img{display:block;max-width:100%}
 .project-card,.project-visual{--card-accent:var(--accent);--visual-bg:var(--visual-pathways)}
 .visual-search,.project-card[data-visual=search]{--card-accent:var(--teal);--visual-bg:var(--visual-search)}
 .visual-sensors,.project-card[data-visual=sensors]{--card-accent:var(--amber);--visual-bg:var(--visual-sensors)}
-.visual-logic,.project-card[data-visual=logic]{--card-accent:var(--rose);--visual-bg:var(--visual-logic)}
+.visual-logic,.visual-cards,.project-card:is([data-visual=logic],[data-visual=cards]){--card-accent:var(--rose);--visual-bg:var(--visual-logic)}
 .project-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--card-shadow);transition:border-color .25s,transform .25s,box-shadow .25s}
 .project-card:hover{border-color:color-mix(in srgb,var(--card-accent) 50%,transparent);transform:translateY(-4px);box-shadow:var(--card-shadow),0 22px 44px -26px color-mix(in srgb,var(--card-accent) 60%,transparent)}
 .project-image-link{display:block;overflow:hidden}
