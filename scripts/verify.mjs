@@ -20,6 +20,8 @@ const origin = new URL(config.site ?? 'https://local.invalid').origin;
 const titles = new Set();
 const descriptions = new Set();
 let checkedLinks = 0;
+// Other repositories of the same account that GitHub Pages serves from this address.
+const separateSites = new Set(['/anki-flashcards/']);
 
 function decode(value) {
   return value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
@@ -37,7 +39,7 @@ function pageURL(file) {
 function checkLink(reference, from) {
   if (!reference) return;
   const url = new URL(decode(reference), pageURL(from));
-  if (url.origin !== origin) return;
+  if (url.origin !== origin || separateSites.has(url.pathname)) return;
   assert.ok(url.pathname.startsWith(base), `${from}: link escapes base ${base}: ${reference}`);
   const path = decodeURIComponent(url.pathname.slice(base.length));
   const candidates = [path, `${path}${path && !path.endsWith('/') ? '/' : ''}index.html`];
